@@ -4,6 +4,6 @@ output "server_fqdn" {
 }
 
 output "server_id" {
-  description = "ID del recurso del servidor PostgreSQL"
+  description = "ID del servidor PostgreSQL"
   value       = azurerm_postgresql_server.ms_postgresql.id
 }

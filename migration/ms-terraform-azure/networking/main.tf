@@ -1,52 +1,46 @@
-# ==============================================================================
-# Networking — Virtual Network, Subnets, NSG
+# ============================================================
+# Módulo Networking — Virtual Network, Subnets y NSG
 # Equivalente CDK: lib/constructs/networking.ts
-#
-# Mejoras respecto al CDK:
-#   - CDK: VPC PRIVATE_ISOLATED sin Security Groups
-#   - Terraform: NSG con regla DenyAllInbound (corrección de seguridad)
-# ==============================================================================
+# ============================================================
 
 # Virtual Network (equivalente a ec2.Vpc)
 resource "azurerm_virtual_network" "ms_vnet" {
-  name                = "${var.prefix}-vnet-${var.environment}"
-  resource_group_name = var.resource_group_name
+  name                = "ms-vnet"
   location            = var.location
+  resource_group_name = var.resource_group_name
   address_space       = [var.vnet_cidr]
 
   tags = {
-    Name        = "${var.prefix}-vnet"
     Environment = var.environment
-    ManagedBy   = "Terraform"
+    Project     = var.prefix
   }
 }
 
-# Subnet 1 — para gestionComercios y banco (MariaDB)
+# Subnet 1 — para microservicios MariaDB
 resource "azurerm_subnet" "ms_subnet_1" {
-  name                 = "${var.prefix}-subnet-1"
+  name                 = "ms-subnet-1"
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.ms_vnet.name
-  address_prefixes     = ["10.0.1.0/24"]
+  address_prefixes     = [cidrsubnet(var.vnet_cidr, 8, 1)]
 
   service_endpoints = ["Microsoft.Sql"]
 }
 
-# Subnet 2 — para procesaTransaccion (PostgreSQL)
+# Subnet 2 — para microservicios PostgreSQL
 resource "azurerm_subnet" "ms_subnet_2" {
-  name                 = "${var.prefix}-subnet-2"
+  name                 = "ms-subnet-2"
   resource_group_name  = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.ms_vnet.name
-  address_prefixes     = ["10.0.2.0/24"]
+  address_prefixes     = [cidrsubnet(var.vnet_cidr, 8, 2)]
 
   service_endpoints = ["Microsoft.Sql"]
 }
 
-# Network Security Group — CORRECCIÓN: CDK no tenía SGs definidos
-# Se agrega DenyAllInbound como postura de mínimo privilegio
+# Network Security Group — Deny All Inbound por defecto
 resource "azurerm_network_security_group" "ms_nsg" {
-  name                = "${var.prefix}-nsg-${var.environment}"
-  resource_group_name = var.resource_group_name
+  name                = "${var.prefix}-nsg"
   location            = var.location
+  resource_group_name = var.resource_group_name
 
   security_rule {
     name                       = "DenyAllInbound"
@@ -61,20 +55,7 @@ resource "azurerm_network_security_group" "ms_nsg" {
   }
 
   tags = {
-    Name        = "${var.prefix}-nsg"
     Environment = var.environment
-    ManagedBy   = "Terraform"
+    Project     = var.prefix
   }
-}
-
-# Asociar NSG a Subnet 1
-resource "azurerm_subnet_network_security_group_association" "ms_nsg_subnet_1" {
-  subnet_id                 = azurerm_subnet.ms_subnet_1.id
-  network_security_group_id = azurerm_network_security_group.ms_nsg.id
-}
-
-# Asociar NSG a Subnet 2
-resource "azurerm_subnet_network_security_group_association" "ms_nsg_subnet_2" {
-  subnet_id                 = azurerm_subnet.ms_subnet_2.id
-  network_security_group_id = azurerm_network_security_group.ms_nsg.id
 }

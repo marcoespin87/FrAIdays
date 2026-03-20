@@ -1,5 +1,5 @@
 output "resource_group_name" {
-  description = "Nombre del Resource Group del proyecto"
+  description = "Nombre del Resource Group principal"
   value       = azurerm_resource_group.ms_rg.name
 }
 
@@ -19,11 +19,6 @@ output "postgresql_fqdn" {
 }
 
 output "vm_ids" {
-  description = "IDs de las máquinas virtuales de microservicios"
+  description = "Lista de IDs de las VMs de microservicios"
   value       = module.compute.vm_ids
-}
-
-output "vm_private_ips" {
-  description = "IPs privadas de las VMs de microservicios"
-  value       = module.compute.vm_private_ips
 }

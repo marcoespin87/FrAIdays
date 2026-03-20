@@ -20,7 +20,7 @@ ENVIRONMENT    = dev
 |-----------------|----------------------|-------------------------|-------------------|
 | `ec2.Vpc` | `AWS::EC2::VPC` | `azurerm_virtual_network` | `cidrBlock` → `address_space` (lista) |
 | `ec2.Subnet` (PRIVATE_ISOLATED) | `AWS::EC2::Subnet` | `azurerm_subnet` | En Azure se definen dentro de la VNet. Agregar `service_endpoints = ["Microsoft.Sql"]` para acceso a BD |
-| N/A (no definido en CDK) | N/A | `azurerm_network_security_group` | **Corrección**: el CDK original no define Security Groups. En Azure se crea NSG con deny-all por defecto |
+| N/A (no definido en CDK) | N/A | `azurerm_network_security_group` | En Azure se crea NSG con deny-all por defecto |
 | `cdk.Tags.of()` | Tags en recurso | Bloque `tags {}` | Mapeo directo. Mantener tags Environment y Project |
 
 ### Bases de Datos
@@ -31,13 +31,13 @@ ENVIRONMENT    = dev
 | `rds.DatabaseInstance` (PostgreSQL) | `AWS::RDS::DBInstance` | `azurerm_postgresql_server` | Engine version: `14.17` → `version = "14"` (Azure usa major only) |
 | `rds.SubnetGroup` | `AWS::RDS::DBSubnetGroup` | `azurerm_*_virtual_network_rule` | Modelo diferente: AWS usa subnet groups, Azure usa VNet rules |
 | `rds.ParameterGroup` | `AWS::RDS::DBParameterGroup` | `azurerm_*_configuration` | Un recurso Terraform por cada parámetro individual |
-| `rds.Credentials.fromPassword()` | N/A | `administrator_login` + `administrator_login_password` | **Corrección**: el CDK usa `unsafePlainText`. En Terraform usar `sensitive = true` |
+| `rds.Credentials.fromPassword()` | N/A | `administrator_login` + `administrator_login_password` | En Terraform usar `sensitive = true` para credenciales |
 
 ### Cómputo
 
 | Recurso AWS CDK | Recurso CloudFormation | Recurso Terraform Azure | Notas de Migración |
 |-----------------|----------------------|-------------------------|-------------------|
-| `ec2.CfnInstance` | `AWS::EC2::Instance` | `azurerm_linux_virtual_machine` | CDK usa L1 (CfnInstance). En Terraform se usa recurso nativo, que es mejor |
+| `ec2.CfnInstance` | `AWS::EC2::Instance` | `azurerm_linux_virtual_machine` | En Terraform se usa recurso nativo |
 | N/A (inline en CfnInstance) | N/A | `azurerm_network_interface` | **Nuevo**: Azure requiere NIC como recurso separado |
 | `userData` (base64) | UserData | `custom_data` + `templatefile()` | `Fn.base64()` → `base64encode()`. Usar `templatefile` para variables |
 | AMI ID (`ami-*`) | ImageId | `source_image_reference {}` | AMI no aplica. Usar publisher/offer/sku de Azure Marketplace |

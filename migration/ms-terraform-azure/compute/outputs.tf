@@ -4,6 +4,6 @@ output "vm_ids" {
 }
 
 output "vm_private_ips" {
-  description = "Lista de IPs privadas de las VMs de microservicios"
+  description = "Lista de IPs privadas de las VMs"
   value       = azurerm_network_interface.ms_nic[*].private_ip_address
 }

@@ -1,6 +1,6 @@
 # Backend remoto en Azure Storage Account
-# Descomentar cuando se use en un entorno compartido / CI-CD
-
+# Descomentar y configurar antes de usar en producción.
+#
 # terraform {
 #   backend "azurerm" {
 #     resource_group_name  = "ms-tfstate-rg"

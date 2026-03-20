@@ -4,7 +4,7 @@ output "vnet_id" {
 }
 
 output "subnet_ids" {
-  description = "Lista de IDs de subnets [subnet-1, subnet-2]"
+  description = "Lista de IDs de las subnets"
   value       = [azurerm_subnet.ms_subnet_1.id, azurerm_subnet.ms_subnet_2.id]
 }
 

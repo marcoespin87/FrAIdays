@@ -1,10 +1,9 @@
-# ==============================================================================
-# Variables globales del proyecto ms-terraform-azure
-# Migración desde AWS CDK → Terraform Azure
-# ==============================================================================
+# ============================================================
+# Variables Globales — ms-terraform-azure
+# ============================================================
 
 variable "prefix" {
-  description = "Prefijo global del proyecto"
+  description = "Prefijo del proyecto para nomenclatura de recursos"
   type        = string
   default     = "ms"
 }
@@ -16,65 +15,69 @@ variable "environment" {
 }
 
 variable "location" {
-  description = "Región de Azure donde se despliegan los recursos"
+  description = "Región de Azure"
   type        = string
   default     = "East US 2"
 }
 
 variable "vnet_cidr" {
-  description = "Bloque CIDR para la Virtual Network"
+  description = "Bloque CIDR de la red virtual"
   type        = string
   default     = "10.0.0.0/16"
 }
 
-# --- Base de Datos ---
+# --- Base de Datos: MariaDB ---
 
 variable "mariadb_username" {
-  description = "Usuario administrador de MariaDB (sensible - no usar default)"
+  description = "Usuario administrador de MariaDB"
   type        = string
   sensitive   = true
 }
 
 variable "mariadb_password" {
-  description = "Contraseña de MariaDB (sensible - no usar default)"
+  description = "Contraseña del administrador de MariaDB"
   type        = string
   sensitive   = true
 }
 
+# --- Base de Datos: PostgreSQL ---
+
 variable "postgresql_username" {
-  description = "Usuario administrador de PostgreSQL (sensible - no usar default)"
+  description = "Usuario administrador de PostgreSQL"
   type        = string
   sensitive   = true
 }
 
 variable "postgresql_password" {
-  description = "Contraseña de PostgreSQL (sensible - no usar default)"
+  description = "Contraseña del administrador de PostgreSQL"
   type        = string
   sensitive   = true
 }
 
+# --- SKU / Tamaños ---
+
 variable "db_sku" {
-  description = "SKU para las instancias de base de datos (General Purpose, Gen5, 2 vCores)"
+  description = "SKU de las bases de datos gestionadas"
   type        = string
   default     = "GP_Gen5_2"
 }
 
-# --- Cómputo ---
-
 variable "vm_size" {
-  description = "Tamaño de las VMs Azure (equivalente a t2.micro en AWS)"
+  description = "Tamaño de las máquinas virtuales"
   type        = string
   default     = "Standard_B1s"
 }
 
+# --- Cómputo: credenciales VM ---
+
 variable "vm_admin_username" {
-  description = "Usuario administrador de las VMs (sensible - no usar default)"
+  description = "Usuario administrador de las VMs"
   type        = string
   sensitive   = true
 }
 
 variable "vm_admin_password" {
-  description = "Contraseña administrador de las VMs (sensible - no usar default)"
+  description = "Contraseña del administrador de las VMs"
   type        = string
   sensitive   = true
 }
@@ -82,7 +85,7 @@ variable "vm_admin_password" {
 # --- Microservicios ---
 
 variable "microservices" {
-  description = "Lista de microservicios a desplegar con su tipo de base de datos"
+  description = "Lista de microservicios con su tipo de base de datos"
   type = list(object({
     name    = string
     db_type = string
@@ -90,6 +93,6 @@ variable "microservices" {
   default = [
     { name = "gestionComercios", db_type = "mariadb" },
     { name = "banco",            db_type = "mariadb" },
-    { name = "procesaTransaccion", db_type = "postgresql" },
+    { name = "procesaTransaccion", db_type = "postgresql" }
   ]
 }

@@ -1,5 +1,5 @@
 variable "resource_group_name" {
-  description = "Nombre del Resource Group donde se crean los recursos de red"
+  description = "Nombre del Resource Group donde se crearán los recursos de red"
   type        = string
 }
 

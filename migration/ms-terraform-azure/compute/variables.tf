@@ -19,12 +19,12 @@ variable "environment" {
 }
 
 variable "subnet_id" {
-  description = "ID de la subnet donde se conectan las VMs"
+  description = "ID de la subnet donde se despliegan las VMs"
   type        = string
 }
 
 variable "vm_size" {
-  description = "Tamaño de las VMs (equivalente a t2.micro en AWS)"
+  description = "Tamaño de las VMs"
   type        = string
   default     = "Standard_B1s"
 }
@@ -36,13 +36,13 @@ variable "admin_username" {
 }
 
 variable "admin_password" {
-  description = "Contraseña del usuario administrador de las VMs"
+  description = "Contraseña del administrador de las VMs"
   type        = string
   sensitive   = true
 }
 
 variable "microservices" {
-  description = "Lista de microservicios con su tipo de base de datos"
+  description = "Lista de microservicios (name, db_type)"
   type = list(object({
     name    = string
     db_type = string
@@ -61,7 +61,7 @@ variable "mariadb_port" {
 }
 
 variable "mariadb_username" {
-  description = "Usuario de MariaDB para los microservicios"
+  description = "Usuario de MariaDB"
   type        = string
   sensitive   = true
 }
@@ -78,7 +78,7 @@ variable "postgresql_port" {
 }
 
 variable "postgresql_username" {
-  description = "Usuario de PostgreSQL para los microservicios"
+  description = "Usuario de PostgreSQL"
   type        = string
   sensitive   = true
 }

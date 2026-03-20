@@ -19,7 +19,7 @@ variable "environment" {
 }
 
 variable "subnet_id" {
-  description = "ID de la subnet donde se despliega MariaDB"
+  description = "ID de la subnet donde se habilitará la VNet Rule"
   type        = string
 }
 
